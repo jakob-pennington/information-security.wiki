@@ -2,6 +2,8 @@
 
 [CQR](https://www.cqr.com/blog/)
 
+[Krebs on Security](https://krebsonsecurity.com/)
+
 [Secure Code Warrior](https://insights.securecodewarrior.com/)
 
 [Signal Sciences](https://labs.signalsciences.com/)
