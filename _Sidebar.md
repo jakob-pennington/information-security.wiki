@@ -1,3 +1,8 @@
+## Contents
+
+* [Home](https://github.com/JakobRPennington/InformationSecurity/wiki)
+* [Resources](https://github.com/JakobRPennington/InformationSecurity/wiki/Resources)
+
 ## Get in touch
 
 Blog: [medium.com/@jakob.pennington](https://medium.com/@jakob.pennington)
