@@ -16,6 +16,22 @@
 
 ## Podcasts
 
+[Black Hills Information Security Podcast](https://www.blackhillsinfosec.com/podcasts/)
+
 [Risky Business](https://risky.biz/)
 
 [Unsupervised Learning](https://danielmiessler.com/podcast/)
+
+## Tools
+
+### Buffer Overflow
+
+[Immunity Debugger](https://www.immunityinc.com/products/debugger/)
+
+[Mona](https://github.com/corelan/mona)
+
+## Tutorials
+
+### Buffer Overflow
+
+[dobufferoverflowgood](https://github.com/justinsteven/dostackbufferoverflowgood) - _Justin Steven_
