@@ -16,7 +16,7 @@
 
 ## Podcasts
 
-[Black Hills Information Security Podcast](https://www.blackhillsinfosec.com/podcasts/)
+[Black Hills Information Security](https://www.blackhillsinfosec.com/podcasts/)
 
 [Risky Business](https://risky.biz/)
 
