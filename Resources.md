@@ -10,6 +10,12 @@
 
 [Troy Hunt](https://www.troyhunt.com/)
 
+# Bug Bounties
+
+[Awesome Bug Bounty](https://github.com/djadmin/awesome-bug-bounty)
+
+[Bug Bounty Reference](https://github.com/ngalongc/bug-bounty-reference)
+
 ## Cheatsheets
 
 [Passing OSCP](https://scund00r.com/all/oscp/2018/02/25/passing-oscp.html) - _Alex Dib_
