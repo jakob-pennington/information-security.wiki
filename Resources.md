@@ -18,6 +18,8 @@
 
 ## Cheatsheets
 
+[JWT Security Cheatsheet](https://assets.pentesterlab.com/jwt_security_cheatsheet/jwt_security_cheatsheet.pdf) - _Pentester Labs_
+
 [Passing OSCP](https://scund00r.com/all/oscp/2018/02/25/passing-oscp.html) - _Alex Dib_
 
 ## Podcasts
