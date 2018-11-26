@@ -22,6 +22,8 @@
 
 [Passing OSCP](https://scund00r.com/all/oscp/2018/02/25/passing-oscp.html) - _Alex Dib_
 
+[TMUX](https://gist.github.com/MohamedAlaa/2961058) - _Mohamed A. Hassan_
+
 ## Podcasts
 
 [Black Hills Information Security](https://www.blackhillsinfosec.com/podcasts/)
