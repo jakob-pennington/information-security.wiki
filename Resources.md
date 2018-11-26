@@ -10,7 +10,7 @@
 
 [Troy Hunt](https://www.troyhunt.com/)
 
-# Bug Bounties
+## Bug Bounties
 
 [Awesome Bug Bounty](https://github.com/djadmin/awesome-bug-bounty)
 
@@ -37,6 +37,12 @@
 [Immunity Debugger](https://www.immunityinc.com/products/debugger/)
 
 [Mona](https://github.com/corelan/mona)
+
+### Exploit Databases
+
+[Exploit DB](https://www.exploit-db.com/)
+
+[Sploitus](https://sploitus.com/)
 
 ## Tutorials
 
