@@ -24,6 +24,10 @@
 
 [TMUX](https://gist.github.com/MohamedAlaa/2961058) - _Mohamed A. Hassan_
 
+## Datasets
+
+[Project Sonar](https://opendata.rapid7.com/)
+
 ## Podcasts
 
 [Black Hills Information Security](https://www.blackhillsinfosec.com/podcasts/)
@@ -40,11 +44,19 @@
 
 [Mona](https://github.com/corelan/mona)
 
+## Scanning and Enumeration
+
+[gobuster](https://github.com/OJ/gobuster) - _OJ_
+
 ### Exploit Databases
 
 [Exploit DB](https://www.exploit-db.com/)
 
 [Sploitus](https://sploitus.com/)
+
+## Remote Access
+
+[sshuttle](https://github.com/sshuttle/sshuttle)
 
 ## Tutorials
 
