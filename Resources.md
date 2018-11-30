@@ -34,6 +34,8 @@
 
 [Risky Business](https://risky.biz/)
 
+[State of the Hack](https://www.fireeye.com/current-threats/state-of-the-hack.html)
+
 [Unsupervised Learning](https://danielmiessler.com/podcast/)
 
 ## Tools
@@ -44,19 +46,27 @@
 
 [Mona](https://github.com/corelan/mona)
 
-## Scanning and Enumeration
-
-[gobuster](https://github.com/OJ/gobuster) - _OJ_
-
 ### Exploit Databases
 
 [Exploit DB](https://www.exploit-db.com/)
 
 [Sploitus](https://sploitus.com/)
 
-## Remote Access
+### Operating Systems
+
+[Kali Linux](https://www.kali.org/downloads/)
+
+[VulnHub](https://www.vulnhub.com/)
+
+[Windows VMs](https://developer.microsoft.com/en-us/microsoft-edge/tools/vms/)
+
+### Remote Access
 
 [sshuttle](https://github.com/sshuttle/sshuttle)
+
+### Scanning and Enumeration
+
+[gobuster](https://github.com/OJ/gobuster) - _OJ_
 
 ## Tutorials
 
