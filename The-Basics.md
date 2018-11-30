@@ -1,5 +1,3 @@
-# The Basics
-
 ## Setting Up Kali Linux
 
 Firstly, make sure that apt-get is up to date with the with the latest package repositories. During the installation process, you will be asked whether you want to use online repositories or just those included in the installation image. If you forget to set this option, just add the repositories to the sources.list file located at _/etc/apt/sources.list._
