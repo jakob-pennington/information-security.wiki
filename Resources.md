@@ -1,3 +1,9 @@
+## Articles
+
+[NMAP Legal Issues](https://nmap.org/book/legal-issues.html) - When is port scanning legal?
+
+[Some Thoughts on Doing the OSCP](https://xapax.github.io/blog/2017/01/14/OSCP.html) - A great resource for anybody considering tackling OSCP.
+
 ## Blogs
 
 [CQR](https://www.cqr.com/blog/)
@@ -10,23 +16,62 @@
 
 [Troy Hunt](https://www.troyhunt.com/)
 
+## Books
+
+[Advanced Wireless Penetration Testing](https://pentestmag.com/product/advanced-wireless-penetration-testing-w15/) - Pentest Magazine  
+_Mohamed Madgi_
+
+[OWASP Testing Guide V4](https://www.owasp.org/index.php/Category:OWASP_Testing_Project) - Open Web App Security Project (OWASP)  
+_Matteo Meucci and Andrew Muller_
+
+[Penetration Testing](https://www.nostarch.com/pentesting) - A Hands-On Introduction to Hacking  
+ _Georgia Weidman_
+
 ## Bug Bounties
 
 [Awesome Bug Bounty](https://github.com/djadmin/awesome-bug-bounty)
 
 [Bug Bounty Reference](https://github.com/ngalongc/bug-bounty-reference)
 
+## Challenges
+
+[Hack The Box](https://www.hackthebox.eu/) - A collection of hackable system with CTF like challenges. Great community too.
+
+[PentesterLab](https://pentesterlab.com) - Excercises based on common vulnerabilities agains real vulnerable systems.
+
 ## Cheatsheets
+
+### Authentication
 
 [JWT Security Cheatsheet](https://assets.pentesterlab.com/jwt_security_cheatsheet/jwt_security_cheatsheet.pdf) - _Pentester Labs_
 
+### OSCP
+
 [Passing OSCP](https://scund00r.com/all/oscp/2018/02/25/passing-oscp.html) - _Alex Dib_
+
+### SQL Injection
+
+[MSSQL SQLi cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mssql-sql-injection-cheat-sheet)
+
+[MySQL SQLi cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
+
+[Oracle SQLi cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/oracle-sql-injection-cheat-sheet)
+
+[PostgreSQL SQLi cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/postgres-sql-injection-cheat-sheet)
+
+### Tools
 
 [TMUX](https://gist.github.com/MohamedAlaa/2961058) - _Mohamed A. Hassan_
 
 ## Datasets
 
 [Project Sonar](https://opendata.rapid7.com/)
+
+## Information
+
+[Default Password](http://www.defaultpassword.com/) - A list of default usernames and passwords for networking hardware.
+
+[Google Dorks](https://www.exploit-db.com/google-dorks/) - A database full of queries to get interesting information using advanced Google searches.
 
 ## Podcasts
 
@@ -67,6 +112,8 @@
 ### Scanning and Enumeration
 
 [gobuster](https://github.com/OJ/gobuster) - _OJ_
+
+[SecLists](https://github.com/danielmiessler/SecLists) - A collection of lists including usernames, passwords and fuzzing lists curated by Daniel Miessler.
 
 ## Tutorials
 
