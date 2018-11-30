@@ -1,6 +1,6 @@
 ## Contents
 
-* [Home](https://github.com/JakobRPennington/InformationSecurity/wiki)
+* [Home](https://github.com/JakobRPennington/InformationSecurity/wiki/On-the-Security-of-Information)
 * [The Basics](https://github.com/JakobRPennington/InformationSecurity/wiki/the-basics)
 * [OSCP Cheatsheet](https://github.com/JakobRPennington/InformationSecurity/wiki/oscp-cheatsheet)
 * [Resources](https://github.com/JakobRPennington/InformationSecurity/wiki/resources)
