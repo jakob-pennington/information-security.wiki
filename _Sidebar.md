@@ -1,6 +1,7 @@
 ## Contents
 
 * [Home](https://github.com/JakobRPennington/InformationSecurity/wiki)
+* [OSCP Cheatsheet](https://github.com/JakobRPennington/InformationSecurity/wiki/OSCP_Cheatsheet)
 * [Resources](https://github.com/JakobRPennington/InformationSecurity/wiki/Resources)
 
 ## Get in touch
