@@ -1,5 +1,3 @@
-# On the Security of Information
-
 ## Hello there!
 
 If you're reading this, then there's a good chance you're me. But if not, welcome!
