@@ -21,3 +21,16 @@ cat ~/.bash_logout
 env
 set
 ```
+
+Check allowed privileged commands
+```
+sudo -l
+```
+
+### Resources
+
+[Basic Linux Privilege Escalation](https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/) - _g0tm1lk_
+
+[Windows Privilege Escalation Fundamentals](http://www.fuzzysecurity.com/tutorials/16.html) - _Fuzzy Security_
+
+[unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check) - _Pentest Monkey_

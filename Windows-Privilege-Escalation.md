@@ -123,7 +123,6 @@ accesschk.exe /accepteula -uwcqv "Users" *
 Unquoted service paths
 ```
 wmic service get name,displayname,pathname,startmode 2>nul |findstr /i "Auto" 2>nul |findstr /i /v "C:\Windows\\" 2>nul |findstr /i /v """
-
 ```
 
 Scheduled tasks

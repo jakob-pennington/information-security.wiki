@@ -2,10 +2,11 @@
 
 * [Home](https://github.com/JakobRPennington/InformationSecurity/wiki/On-the-Security-of-Information)
 * [The Basics](https://github.com/JakobRPennington/InformationSecurity/wiki/the-basics)
-* [OSCP Cheatsheet](https://github.com/JakobRPennington/InformationSecurity/wiki/oscp-cheatsheet)
+* [Scanning and Enumeration](https://github.com/JakobRPennington/InformationSecurity/wiki/scanning-and-enumeration)
 * [Exploitation](https://github.com/JakobRPennington/InformationSecurity/wiki/exploitation)
 * [Linux Privilege Escalation](https://github.com/JakobRPennington/InformationSecurity/wiki/linux-privilege-escalation)
 * [Windows Privilege Escalation](https://github.com/JakobRPennington/InformationSecurity/wiki/windows-privilege-escalation)
+* [Buffer Overflows](https://github.com/JakobRPennington/InformationSecurity/wiki/buffer-overflows)
 * [Resources](https://github.com/JakobRPennington/InformationSecurity/wiki/resources)
 
 ## Get in touch
