@@ -2,23 +2,17 @@
 
 ## Port Scanning
 
-### TCP Fast
 ```
+# TCP Fast
 nmap -oA nmap-tcp-fast  IP_ADDRESS
-```
 
-### TCP Full
-```
+# TCP Full
 nmap -A -p- -oA nmap-tcp-allports IP_ADDRESS
-```
 
-### UDP Fast
-```
+# UDP Fast
 nmap -sU -oA nmap-udp-fast IP_ADDRESS
-```
 
-### UDP Fast
-```
+# UDP Full
 nmap -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
 ```
 
