@@ -35,23 +35,55 @@ reconnoitre -t IP_ADDRESS -o /path/to/output --pingsweep --hostnames
 reconnoitre -t IP_ADDRESS -o /path/to/output --pingsweep --services --quick
 ```
 
-# Web Scanning
+# TCP Services
 
-## dirb(uster)
+## [ 21 ] FTP - File Transfer Protocol
+
+FTP is the standard network protocol for tranferring files from an FTP server to an FTP client. Other variations of the protocol include:
+
+ * **FTPS** - Encrypted FTP over TLS
+ * **SFTP** - Encrypted FTP over SSH
+ * **TFTP** - Trivial File Transfer Protocol
+
+### Things to look out for
+
+ * **Anonymous FTP** - The ability to connect to an FTP server without valid credentials. This can be done by logging in with the username 'anonymous' and an arbitrary password.
+
+
+### FTP commands
+
+Connect to an FTP using the FTP command and specifying the IP address. Aupply a username and password of a local user on the server, or by cpnnecting anonymously.
+
+```
+root@localhost> ftp 127.0.0.1
+Connected to 127.0.0.1.
+220 (vsFTPd 2.0.1)
+Name (127.0.0.1:root): anonymous
+331 Please specify the password.
+Password:
+230 Login successful.
+Remote system type is UNIX.
+Using binary mode to transfer files.
+ftp>
+```
+
+## [ 80, 443 ] HTTP / HTTPS - HyperText Transfer Protocol (Secure)
+
+### dirb(uster)
 ```
 dirb http://IP_ADDRESS:PORT/ -o dirb.txt
 
 dirbuster -H -u http://IP_ADDRESS:PORT/ -l /root/Tools/SecLists/Discovery/Web_Content/raft-medium-directories.txt -t 20 -s / -v -r dirbuster.txt
 ```
 
-## gobuster
+### gobuster
 ```
 gobuster -w /root/Tools/SecLists/Discovery/Web_Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster.txt
 
 gobuster -w /root/Tools/SecLists/Discovery/Web_Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster-cgi.txt
 ```
 
-## nikto
+### nikto
 ```
 nikto -host IP_ADDRESS -port PORT | tee nikto.txt
 ```
@@ -61,15 +93,15 @@ nikto -host IP_ADDRESS -port PORT | tee nikto.txt
 wpscan --url http://IP_ADDRESS:PORT/WP_PATH/
 ```
 
-# TCP Services
-
 ## [ 111 ] rpcbind
 
+### rpcinfo
 ```
 rpcinfo -p IP_ADDRESS
 ```
 
-## [ 139, 445 ] SMB
+## [ 139, 445 ] SMB - Server Message Block
+
 ### enul4linux
 
 ```
@@ -81,8 +113,9 @@ enum4linux -a IP_ADDRESS
 smbclient //MOUNT/share
 ```
 
-## [ 161 ] SNMP
+## [ 161 ] SNMP - Simple Network Management Protocol
 
+### snmp-check
 ```
 snmp-check IP_ADDRESS
 ```
