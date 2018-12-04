@@ -1,6 +1,6 @@
 ## System enumeration
 
-```
+```bash
 cat /etc/issue
 cat /etc/*-release
 cat /proc/version
@@ -12,7 +12,8 @@ ls /boot | grep vmlinuz-
 ```
 
 Environment variables
-```
+
+```bash
 cat /etc/profile
 cat /etc/bashrc
 cat ~/.bash_profile
@@ -23,7 +24,8 @@ set
 ```
 
 Check allowed privileged commands
-```
+
+```bash
 sudo -l
 ```
 

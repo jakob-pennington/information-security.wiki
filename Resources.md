@@ -115,6 +115,28 @@ _Matteo Meucci and Andrew Muller_
 
 [SecLists](https://github.com/danielmiessler/SecLists) - A collection of lists including usernames, passwords and fuzzing lists curated by Daniel Miessler.
 
+### Web Testing
+
+[BurpSuite](https://portswigger.net/burp/communitydownload)
+
+[Firefox](https://www.mozilla.org/en-US/firefox/new/)
+
+#### BurpSuite Extensions
+
+[Active Scan++](https://github.com/portswigger/active-scan-plus-plus) _(Pro)_
+
+[Autorize](https://github.com/portswigger/autorize) _(Pro)_
+
+[Decoder Improved](https://github.com/nccgroup/Decoder-Improved)
+
+[JSON Beautifier](https://github.com/portswigger/json-beautifier)
+
+[SQLiPy Sqlmap Integration](https://github.com/portswigger/sqli-py)
+
+#### Firefox Extensions
+
+[Proxy Switcher](https://addons.mozilla.org/en-US/firefox/addon/proxy-switcher-and-manager/)
+
 ## Tutorials
 
 ### Buffer Overflow

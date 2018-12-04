@@ -1,7 +1,8 @@
 # Port Scanning
 
 ## nmap
-```
+
+```bash
 # TCP Fast
 nmap -oA nmap-tcp-fast  IP_ADDRESS
 
@@ -16,7 +17,8 @@ nmap -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
 ```
 
 ### Useful scripts
-```
+
+```bash
 Usage: script="script1,script2"
 Script Classes:
     http-*
@@ -24,7 +26,8 @@ Script Classes:
 ```
 
 ## Reconnoitre
-```
+
+```bash
 # Scan a host or list of hosts including service scans
 reconnoitre -t IP_ADDRESS -o /path/to/output --services
 
@@ -41,20 +44,19 @@ reconnoitre -t IP_ADDRESS -o /path/to/output --pingsweep --services --quick
 
 FTP is the standard network protocol for tranferring files from an FTP server to an FTP client. Other variations of the protocol include:
 
- * **FTPS** - Encrypted FTP over TLS
- * **SFTP** - Encrypted FTP over SSH
- * **TFTP** - Trivial File Transfer Protocol
+* **FTPS** - Encrypted FTP over TLS
+* **SFTP** - Encrypted FTP over SSH
+* **TFTP** - Trivial File Transfer Protocol
 
 ### Things to look out for
 
- * **Anonymous FTP** - The ability to connect to an FTP server without valid credentials. This can be done by logging in with the username 'anonymous' and an arbitrary password.
-
+* **Anonymous FTP** - The ability to connect to an FTP server without valid credentials. This can be done by logging in with the username 'anonymous' and an arbitrary password.
 
 ### FTP commands
 
 Connect to an FTP using the FTP command and specifying the IP address. Aupply a username and password of a local user on the server, or by cpnnecting anonymously.
 
-```
+```bash
 root@localhost> ftp 127.0.0.1
 Connected to 127.0.0.1.
 220 (vsFTPd 2.0.1)
@@ -69,53 +71,70 @@ ftp>
 
 ## [ 80, 443 ] HTTP / HTTPS - HyperText Transfer Protocol (Secure)
 
-### dirb(uster)
-```
+### Enumerate files / directories
+
+```bash
 dirb http://IP_ADDRESS:PORT/ -o dirb.txt
 
 dirbuster -H -u http://IP_ADDRESS:PORT/ -l /root/Tools/SecLists/Discovery/Web_Content/raft-medium-directories.txt -t 20 -s / -v -r dirbuster.txt
-```
 
-### gobuster
-```
 gobuster -w /root/Tools/SecLists/Discovery/Web_Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster.txt
 
 gobuster -w /root/Tools/SecLists/Discovery/Web_Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster-cgi.txt
 ```
 
-### nikto
-```
-nikto -host IP_ADDRESS -port PORT | tee nikto.txt
+### Scan for common files / vulnerabilities
+
+```bash
+nikto -host http://IP_ADDRESS -port PORT | tee nikto.txt
+
+wpscan --url http://IP_ADDRESS:PORT/WP_PATH/
 ```
 
-### WordPress
-```
-wpscan --url http://IP_ADDRESS:PORT/WP_PATH/
+### WebDAV
+
+```bash
+nmap --script="http-iis-webdav-vuln" -oA nmap-webdav -T4 -p PORT IP_ADDRESS
+
+davtest -url http://IP_ADDRESS | tee davtest.txt
+
+cadaver -url http://IP_ADDRESS | tee davtest.txt
 ```
 
 ## [ 111 ] rpcbind
 
 ### rpcinfo
-```
+
+```bash
 rpcinfo -p IP_ADDRESS
 ```
 
 ## [ 139, 445 ] SMB - Server Message Block
 
-### enul4linux
+### Common SMB scans
 
-```
-enum4linux -a IP_ADDRESS
+```bash
+enum4linux -a IP_ADDRESS | tee enum4linux.txt
+
+nmap -sV -Pn -vv -p 139,445 --script=smb-vuln* --script-args=unsafe=1 -oA 'nmap-smb' IP_ADDRESS
+nmap -sV -Pn -vv -p 445 --script=smb-enum-users --script-args=unsafe=1 -oA 'nmap-smb-users' IP_ADDRESS
 ```
 
-### Connect to a share
+### Query NetBIOS names
+
+```bash
+nmblookup -A IP_ADDRESS
 ```
+
+### Enumerate shares
+
+```bash
+smbclient -L //IP_ADDRESS
 smbclient //MOUNT/share
 ```
 
 ## [ 161 ] SNMP - Simple Network Management Protocol
 
-### snmp-check
-```
+```bash
 snmp-check IP_ADDRESS
 ```

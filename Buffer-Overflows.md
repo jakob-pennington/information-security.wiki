@@ -1,6 +1,6 @@
 ## Important Registers
 
-```
+```text
 Register    Name                            Function
 -------------------------------------------------------------------------------
 ESP         Extended Stack Pointer          Marks the top of the stack.
@@ -9,7 +9,8 @@ EBP         Extended Base Pointer           Marks the base of the stack.
 ```
 
 ## Tools
-```
+
+```text
 Tool                        Purpose
 -------------------------------------------------------------------------------
 Immunity Debugger           A BOFers best friend.
