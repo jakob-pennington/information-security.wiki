@@ -31,3 +31,12 @@ Add a new user:
 ```bash
 adduser <name> [<group>]
 ```
+
+## Nano
+
+```bash
+ctrl+c          Show line numbers
+ctrl+w          Search within the file
+ctrl+x, y       Safe the file with the same filename
+ctrl+_          Jump to a line
+```

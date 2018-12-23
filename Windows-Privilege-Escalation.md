@@ -219,3 +219,7 @@ Other web server logs
 ```bash
 dir /s access.log error.log
 ```
+
+[Windows Privilege Escalation Fundamentals](http://www.fuzzysecurity.com/tutorials/16.html) - _Fuzzy Security_
+
+[Windows Privilege Escalation Guide](https://www.absolomb.com/2018-01-26-Windows-Privilege-Escalation-Guide/) - _absolomb_

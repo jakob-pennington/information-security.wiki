@@ -33,6 +33,8 @@ sudo -l
 
 [Basic Linux Privilege Escalation](https://blog.g0tmi1k.com/2011/08/basic-linux-privilege-escalation/) - _g0tm1lk_
 
-[Windows Privilege Escalation Fundamentals](http://www.fuzzysecurity.com/tutorials/16.html) - _Fuzzy Security_
+[LinEnum.sh](https://github.com/rebootuser/LinEnum)
+
+[linuxprivchecker.py](https://www.securitysift.com/download/linuxprivchecker.py)
 
 [unix-privesc-check](http://pentestmonkey.net/tools/audit/unix-privesc-check) - _Pentest Monkey_

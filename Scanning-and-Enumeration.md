@@ -4,7 +4,7 @@
 
 ```bash
 # TCP Fast
-nmap -oA nmap-tcp-fast  IP_ADDRESS
+nmap -oA nmap-tcp-fast IP_ADDRESS
 
 # TCP Full
 nmap -A -p- -oA nmap-tcp-allports IP_ADDRESS
@@ -16,10 +16,18 @@ nmap -sU -oA nmap-udp-fast IP_ADDRESS
 nmap -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
 ```
 
+### Useful flags
+
+```text
+-Pn                 - Skip host discovery. Useful if you know a host is up.
+-T1 - T5            - Scale up or down the accressiveness of the scan (high number is high).
+--disable-arp-ping  - Option if scans are slow or misbehaving.
+```
+
 ### Useful scripts
 
 ```bash
-Usage: script="script1,script2"
+Usage: --script="script1,script2"
 Script Classes:
     http-*
     smb-*
@@ -69,6 +77,22 @@ Using binary mode to transfer files.
 ftp>
 ```
 
+## [ 22 ] SSH - Secure SHell
+
+```bash
+# Useful options
+ -v                 Verbose output
+ -i IDENTITY.pem    Public key authentication
+```
+
+
+## [ 25 ] SMTP - Simple Mail Transfer Protocol
+
+Enumerate usernames
+```bash
+smtp-user-enum -M VRFY -U ~/Tools/SecLists/Usernames/top_shortlist.txt -t IP_ADDRESS -p 25 | tee smtp-user-enum.txt
+```
+
 ## [ 80, 443 ] HTTP / HTTPS - HyperText Transfer Protocol (Secure)
 
 ### Enumerate files / directories
@@ -87,8 +111,20 @@ gobuster -w /root/Tools/SecLists/Discovery/Web_Content/CGIs.txt -u http://IP_ADD
 
 ```bash
 nikto -host http://IP_ADDRESS -port PORT | tee nikto.txt
+```
 
-wpscan --url http://IP_ADDRESS:PORT/WP_PATH/
+### WordPress
+
+Once you have wp-admin Administrator credentials, reverse shell by modifying a theme's page (eg. 404)
+
+```bash
+# General scan
+wpscan --url http://IP_ADDRESS:PORT/WP_PATH/ --enumerate vp,vt,tt,cb,dbe,u | tee wpscan.txt
+
+# Password bruteforce
+wpscan -U users.txt -P ~/Tools/SecLists/Passwords/rockyou.txt --password-attack wp-login --url=http://10.11.1.234:80
+
+# Note: wp-login can be interchanged with xmlrpc or xmlrpcmulitcall
 ```
 
 ### WebDAV
@@ -106,7 +142,7 @@ cadaver -url http://IP_ADDRESS | tee davtest.txt
 ### rpcinfo
 
 ```bash
-rpcinfo -p IP_ADDRESS
+rpcinfo -p IP_ADDRESS | tee rpcinfo.txt
 ```
 
 ## [ 139, 445 ] SMB - Server Message Block
@@ -123,7 +159,7 @@ nmap -sV -Pn -vv -p 445 --script=smb-enum-users --script-args=unsafe=1 -oA 'nmap
 ### Query NetBIOS names
 
 ```bash
-nmblookup -A IP_ADDRESS
+nmblookup -A IP_ADDRESS | tee nmblookup.txt
 ```
 
 ### Enumerate shares

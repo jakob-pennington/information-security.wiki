@@ -26,6 +26,16 @@ Pattern Offset              Find the offset of a pattern created from pattern cr
 msfvenom                    Generate a payload.
 ```
 
+## Mitigations
+
+### DEP - Data Execution Prevention
+
+DEP is a hardware / software security control that attempts to identify malicious code and prevent it from executing on the system, raising an exception.
+
+### ASLR - Address Space Layour Randomisation
+
+ASLR aims to make buffer overflows more difficult to execute by randomising how applications and DLLs are loaded into memory.
+
 ## Resources
 
 [dobufferoverflowgood](https://github.com/justinsteven/dostackbufferoverflowgood) - _Justin Steven_
