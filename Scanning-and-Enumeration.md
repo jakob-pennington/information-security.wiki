@@ -4,16 +4,16 @@
 
 ```bash
 # TCP Fast
-nmap -oA nmap-tcp-fast IP_ADDRESS
+nmap --disable-arp-ping -Pn -oA nmap-tcp-fast IP_ADDRESS
 
 # TCP Full
-nmap -A -p- -oA nmap-tcp-allports IP_ADDRESS
+nmap --disable-arp-ping -Pn -A -p- -oA nmap-tcp-allports IP_ADDRESS
 
 # UDP Fast
-nmap -sU -oA nmap-udp-fast IP_ADDRESS
+nmap --disable-arp-ping -Pn -sU -oA nmap-udp-fast IP_ADDRESS
 
 # UDP Full
-nmap -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
+nmap --disable-arp-ping -Pn -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
 ```
 
 ### Useful flags
@@ -102,9 +102,9 @@ dirb http://IP_ADDRESS:PORT/ -o dirb.txt
 
 dirbuster -H -u http://IP_ADDRESS:PORT/ -l /root/Tools/SecLists/Discovery/Web_Content/raft-medium-directories.txt -t 20 -s / -v -r dirbuster.txt
 
-gobuster -w /root/Tools/SecLists/Discovery/Web_Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster.txt
+gobuster -w /root/Tools/SecLists/Discovery/Web-Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster.txt
 
-gobuster -w /root/Tools/SecLists/Discovery/Web_Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster-cgi.txt
+gobuster -w /root/Tools/SecLists/Discovery/Web-Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster-cgi.txt
 ```
 
 ### Scan for common files / vulnerabilities
@@ -130,11 +130,11 @@ wpscan -U users.txt -P ~/Tools/SecLists/Passwords/rockyou.txt --password-attack 
 ### WebDAV
 
 ```bash
-nmap --script="http-iis-webdav-vuln" -oA nmap-webdav -T4 -p PORT IP_ADDRESS
+nmap --script="http-iis-webdav-vuln" -oA nmap-webdav --disable-arp-ping -Pn -T4 -p PORT IP_ADDRESS
 
 davtest -url http://IP_ADDRESS | tee davtest.txt
 
-cadaver -url http://IP_ADDRESS | tee davtest.txt
+cadaver -t http://IP_ADDRESS | tee cadaver.txt
 ```
 
 ## [ 111 ] rpcbind
@@ -152,8 +152,8 @@ rpcinfo -p IP_ADDRESS | tee rpcinfo.txt
 ```bash
 enum4linux -a IP_ADDRESS | tee enum4linux.txt
 
-nmap -sV -Pn -vv -p 139,445 --script=smb-vuln* --script-args=unsafe=1 -oA 'nmap-smb' IP_ADDRESS
-nmap -sV -Pn -vv -p 445 --script=smb-enum-users --script-args=unsafe=1 -oA 'nmap-smb-users' IP_ADDRESS
+nmap --disable-arp-ping -Pn -sV -Pn -vv -p 139,445 --script=smb-vuln* --script-args=unsafe=1 -oA 'nmap-smb' IP_ADDRESS
+nmap --disable-arp-ping -Pn -sV -Pn -vv -p 445 --script=smb-enum-users --script-args=unsafe=1 -oA 'nmap-smb-users' IP_ADDRESS
 ```
 
 ### Query NetBIOS names
