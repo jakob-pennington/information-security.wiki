@@ -40,3 +40,10 @@ ctrl+w          Search within the file
 ctrl+x, y       Safe the file with the same filename
 ctrl+_          Jump to a line
 ```
+
+## One-Liners
+
+```bash
+# Base64 decode a string
+echo -ne BASE64_STRING | base64 -d
+```
