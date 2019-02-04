@@ -29,6 +29,7 @@ nmap --disable-arp-ping -Pn -sU -p- -A -oA nmap-udp-allports IP_ADDRESS
 ```bash
 Usage: --script="script1,script2"
 Script Classes:
+    ftp-*
     http-*
     smb-*
 ```
@@ -37,13 +38,13 @@ Script Classes:
 
 ```bash
 # Scan a host or list of hosts including service scans
-reconnoitre -t IP_ADDRESS -o /path/to/output --services
+reconnoitre -o . --services -t IP_ADDRESS
 
 # Discover live hosts and hostnames within a range
-reconnoitre -t IP_ADDRESS -o /path/to/output --pingsweep --hostnames
+reconnoitre -o . --pingsweep --hostnames -t IP_ADDRESS
 
 # Discover live hosts within a range and then do a quick probe for services
-reconnoitre -t IP_ADDRESS -o /path/to/output --pingsweep --services --quick
+reconnoitre -o . --pingsweep --services --quick -t IP_ADDRESS
 ```
 
 # TCP Services
@@ -62,7 +63,7 @@ FTP is the standard network protocol for tranferring files from an FTP server to
 
 ### FTP commands
 
-Connect to an FTP using the FTP command and specifying the IP address. Aupply a username and password of a local user on the server, or by cpnnecting anonymously.
+Connect to an FTP using the FTP command and specifying the IP address. Aupply a username and password of a local user on the server, or by connecting anonymously.
 
 ```bash
 root@localhost> ftp 127.0.0.1

@@ -45,6 +45,10 @@ _Matteo Meucci and Andrew Muller_
 
 [JWT Security Cheatsheet](https://assets.pentesterlab.com/jwt_security_cheatsheet/jwt_security_cheatsheet.pdf) - _Pentester Labs_
 
+### Mobile Application Testing
+
+[Mobile App Pentest Cheatsheet](https://github.com/MobSF/Mobile-Security-Framework-MobSF)
+
 ### OSCP
 
 [Passing OSCP](https://scund00r.com/all/oscp/2018/02/25/passing-oscp.html) - _Alex Dib_
