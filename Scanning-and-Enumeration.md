@@ -7,7 +7,7 @@
 nmap --disable-arp-ping -Pn -oA nmap-tcp-fast IP_ADDRESS
 
 # TCP Full
-nmap --disable-arp-ping -Pn -A -p- -oA nmap-tcp-allports IP_ADDRESS
+nmap --disable-arp-ping -Pn -A -p- -sC -oA nmap-tcp-allports IP_ADDRESS
 
 # UDP Fast
 nmap --disable-arp-ping -Pn -sU -oA nmap-udp-fast IP_ADDRESS
@@ -103,9 +103,9 @@ dirb http://IP_ADDRESS:PORT/ -o dirb.txt
 
 dirbuster -H -u http://IP_ADDRESS:PORT/ -l /root/Tools/SecLists/Discovery/Web_Content/raft-medium-directories.txt -t 20 -s / -v -r dirbuster.txt
 
-gobuster -w /root/Tools/SecLists/Discovery/Web-Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster.txt
+gobuster -w /root/Tools/SecLists/Discovery/Web-Content/common.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e -k | tee gobuster.txt
 
-gobuster -w /root/Tools/SecLists/Discovery/Web-Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e | tee gobuster-cgi.txt
+gobuster -w /root/Tools/SecLists/Discovery/Web-Content/CGIs.txt -u http://IP_ADDRESS:PORT/ -s '200,204,301,302,307,403,500' -e -k | tee gobuster-cgi.txt
 ```
 
 ### Scan for common files / vulnerabilities
@@ -146,6 +146,13 @@ cadaver -t http://IP_ADDRESS | tee cadaver.txt
 rpcinfo -p IP_ADDRESS | tee rpcinfo.txt
 ```
 
+## [ 135 ] MSRPC - Microsoft Remote Procedure Call
+
+```bash
+# nmap enumeration
+nmap --script=msrpc-enum -oA 'nmap-msrpc' IP_ADDRESS
+```
+
 ## [ 139, 445 ] SMB - Server Message Block
 
 ### Common SMB scans
@@ -170,8 +177,59 @@ smbclient -L //IP_ADDRESS
 smbclient //MOUNT/share
 ```
 
+### rpcclient enumeration
+
+```bash
+# Connect to SMB with rpcclient
+rpcclient —U USERNAME IP_ADDRESS    # Known username
+rpcclient -U "" -N IP_ADDRESS       # Anonymous login
+
+## Commands
+srvinfo                             # Server information
+netshareenumall                     # Enumerate shares including paths
+enumprivs                           # Get current user privileges
+
+enumdomusers                        # Query domain users
+enumdomgroups                       # Query domain groups
+```
+
 ## [ 161 ] SNMP - Simple Network Management Protocol
 
 ```bash
-snmp-check IP_ADDRESS
+snmp-check -c public IP_ADDRESS
+
+snmpwalk -c public -v 1 IP_ADDRESS
 ```
+
+## [ 1433 ] MSSQL - Microsoft SQL Server
+
+```bash
+# nmap enumeration
+nmap --script='mssql-*' -oA 'nmap-mssql' IP_ADDRESS
+
+# mssql-tools
+sqlcmd -S IP_ADDRESS -U USERNAME -P PASSWORD
+
+# Impacket
+mssqlclient.py USERNAME:PASSWORD@IP_ADDRESS -db DB_NAME
+mssqlclient.py USERNAME:PASSWORD@IP_ADDRESS -db DB_NAME -windows-auth
+```
+
+### Cheatsheets
+
+[MSSQL - Graceful Security](https://www.gracefulsecurity.com/sql-injection-cheat-sheet-mssql/)  
+[MSSQL - Pentester Monkey](http://pentestmonkey.net/cheat-sheet/sql-injection/mssql-sql-injection-cheat-sheet)
+
+# UDP Services
+
+## [ 500 ] ISAKMP - Internet Security Association and Key Management Protocol
+
+```bash
+ike-scan IP_ADDRESS | tee ike-scan.txt
+
+cisco-torch -A 10.10.10.125
+```
+
+# Some tips on Scanning and Enumeration
+
+* Sometimes it's worthwhile setting DNS records in /etc/hosts so you can access services using hostnames rather than IPs. Good when there's Virtual Hosts on web or other hostname-based services (MSSQL)

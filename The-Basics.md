@@ -46,4 +46,7 @@ ctrl+_          Jump to a line
 ```bash
 # Base64 decode a string
 echo -ne BASE64_STRING | base64 -d
+
+# Copy a file's contents to clipboard
+xclip -sel c < FILE_NAME
 ```
