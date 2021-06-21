@@ -2,7 +2,7 @@
 
 ### 1. Trigger the bug
 
-Begin by sending a payload which overflows the buffer (For the sake of tradition, make sure it's all 'A's). If the program is vulnerable, we will see an error in Innumity saying `'Access violation whn executing [41414141]' demonstrating that we overwrote the SRP with 'AAAA'`.
+Begin by sending a payload that overflows the buffer (For the sake of tradition, make sure it's all 'A's). If the program is vulnerable, we will see an error in Immunity saying `'Access violation when executing [41414141]' demonstrating that we overwrote the SRP with 'AAAA'`.
 
 This will usually result in a Denial of Service, but will give an indication that the program is vulnerable to a Buffer Overflow. This is where we also begin the development of our exploit, either from scratch or based on a known exploit.
 
