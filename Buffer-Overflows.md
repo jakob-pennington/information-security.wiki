@@ -25,11 +25,11 @@ Update the exploit and test and record the offset.
 
 ### 3. Confirm offsets, control EIP
 
-To test our offset, gnerate a new pyloaad consisting of the offset's length in 'A's, 'BBBB' (overwriting the SRP), 'CCCC' (overwriting the ESP), followed by 'D's for the remainder of the buffer. Confirm with Immunity that the access violation now occurs on `42424242` (the four 'B's) and that the stack following the SRP contains 'CCCC' followed by a whole heaap of 'D's.
+To test our offset, generate a new payload consisting of the offset's length in 'A's, 'BBBB' (overwriting the SRP), 'CCCC' (overwriting the ESP), followed by 'D's for the remainder of the buffer. Confirm with Immunity that the access violation now occurs on `42424242` (the four 'B's) and that the stack following the SRP contains 'CCCC' followed by a whole heap of 'D's.
 
 ### 4. Determine bad characters
 
-Now that we can control the EIP, we can begin to look to adding shellcode to our exploit. Before doing this, we should check which characters we should exclude from our payload to prevent the program from misinterpreting out payload and the exploit from failing.
+Now that we can control the EIP, we can begin to look to adding shellcode to our exploit. Before doing this, we should check which characters we should exclude from our payload to prevent the program from misinterpreting our payload and the exploit from failing.
 
 modify the exploit to contain each non-bad-character and write it to the ESP (in place of our 'CCCC' from before). If the Exploit ails the same and the bytes contained in the stack from the ESP onwards match the payload, then we've found all bad characters. If not, we compare and begin the process of elimination.
 
@@ -45,7 +45,7 @@ Common bad characters include:
 \x0A    - The new-line character '\n'.
 ```
 
-**Note:** Since Immunity arranges the memory dump in sets of 8 bytes, and there are 16 headecimal characters, it's pretty easy to see where something goes out of whack by running your eye down the final byte of each row of the mempry dump. Eg. you may see:
+**Note:** Since Immunity arranges the memory dump in sets of 8 bytes, and there are 16 hexadecimal characters, it's pretty easy to see where something goes out of whack by running your eye down the final byte of each row of the memory dump. Eg. you may see:
 
 ```hex
 12
@@ -56,7 +56,7 @@ Common bad characters include:
 
 ### 5. RET to JMP ESP
 
-We can now controll the EIP. We could put our shellcode in memory and directly reference the address from the EIP; however, the location of the shellcode is bound to change with each invocation of the program. Instead, let's find a statically addressed JMP ESP, reference that in our overwritten SRP, and use that to bounce to the shell code we'll place at ESP.
+We can now control the EIP. We could put our shellcode in memory and directly reference the address from the EIP; however, the location of the shellcode is bound to change with each invocation of the program. Instead, let's find a statically addressed JMP ESP, reference that in our overwritten SRP, and use that to bounce to the shellcode we'll place at ESP.
 
 Using `mona.py`, we'll find a JMP ESP that does not contain any of our bad characters using the following command:
 
@@ -64,7 +64,7 @@ Using `mona.py`, we'll find a JMP ESP that does not contain any of our bad chara
 !mona jmp -r esp -cpb "\x00\x0A"
 ```
 
-If this approach returns no results, we can try again. First, we search the available modules and choose one where `rebase, safeSEH, ASLR and NXCompat` are false. This is so we can get an address which is reliably in the same place each time the program is executed.
+If this approach returns no results, we can try again. First, we search the available modules and choose one where `rebase, safeSEH, ASLR and NXCompat` are false. This is so we can get an address that is reliably in the same place each time the program is executed.
 
 ```
 !mona modules
@@ -92,7 +92,7 @@ Armed with JMP ESP addresses, update the exploit code to replace the SRP with on
 
 Generate some shellcode using `msfvenom`. Remember to get the architecture and platform right.
 
-Before lumping the shellcode into the exploit, there's one last thing to do. The default encoder used by Metasploit destroys bytes around ESP in the decoding process, which will likely overwrite some bytes of the shellcode. To get around this, we can generate some bytecode which moves the ESP pointer further up the stack first to protect the shellcode.
+Before lumping the shellcode into the exploit, there's one last thing to do. The default encoder used by Metasploit destroys bytes around ESP in the decoding process, which will likely overwrite some bytes of the shellcode. To get around this, we can generate some bytecode that moves the ESP pointer further up the stack first to protect the shellcode.
 
 ```bash
 /usr/share/metasploit-framework/tools/exploit/metasm_shell.rb
@@ -100,9 +100,9 @@ metasm > sub esp,0x10
 "\x83\xec\x10"
 ```
 
-**Note:** Make sure the ESP is moved up in amultiples of 4 bytes to avoid causing the process to fail.
+**Note:** Make sure the ESP is moved up in multiples of 4 bytes to avoid causing the process to fail.
 
-Alternatively, we can ad a few NOPs (`\x90`) between the SRP and the shellcode to provide some padding.
+Alternatively, we can add a few NOPs (`\x90`) between the SRP and the shellcode to provide some padding.
 
 ### 7. Exploit
 
@@ -124,7 +124,7 @@ Note: The ESP (top of the stack) of a calling function is the EBP (base of the s
 
 ### Call Procedure
 
-The call procedure happens when a program calls a function. The program needs to put any parameters required by the funciton on the stack, then move execution to the space in memory that contains the functions instructions. The summarised process is as follows:
+The call procedure happens when a program calls a function. The program needs to put any parameters required by the function on the stack, then move execution to the space in memory that contains the functions instructions. The summarised process is as follows:
 
 1. Push arguments onto the stack.
 2. Push the address of the next instruction onto the stack (Allowing the program to return and continue execution).
@@ -132,7 +132,7 @@ The call procedure happens when a program calls a function. The program needs to
 
 ### Function Prologue
 
-Immediately after the Call Procedure, the next code to execute is the Function Prologue, which is loocated at the binning of the called function. A summary of the function prologue is as follows:
+Immediately after the Call Procedure, the next code to execute is the Function Prologue, which is located at the beginning of the called function. A summary of the function prologue is as follows:
 
 1. PUSH EBP - Push the current value in EBP onto the stack.
 2. MOV EBP,ESP - Copy the current value of ESP into EBP, setting up the new base pointer.
@@ -142,7 +142,7 @@ Immediately after the Call Procedure, the next code to execute is the Function P
 
 After a function has completed execution, execution must return to the instruction proceeding the instruction that called the function.
 
-1. MOV ESP,EBP - Move the stack back fown to the are containing the Saved Return Pointer.
+1. MOV ESP,EBP - Move the stack back down to the area containing the Saved Return Pointer.
 2. POP EBP - Restore the saved EBP value back into the EBP register.
 3. RET - Return to the Saved Return Pointer.
 
@@ -198,7 +198,7 @@ Alt  +  C   - CPU Window
 
 DEP is a hardware / software security control that attempts to identify malicious code and prevent it from executing on the system, raising an exception.
 
-### ASLR - Address Space Layour Randomisation
+### ASLR - Address Space Layout Randomisation
 
 ASLR aims to make buffer overflows more difficult to execute by randomising how applications and DLLs are loaded into memory.
 
@@ -207,7 +207,7 @@ ASLR aims to make buffer overflows more difficult to execute by randomising how 
 ```text
 Decompiler - A tool that takes a binary (.exe, .dll etc.) and decompiles it into a high-level language such as C.
 
-Disassembler - A tool that takes a binary and disassembles it into asembly code.
+Disassembler - A tool that takes a binary and disassembles it into assembly code.
 ```
 
 ## Resources
